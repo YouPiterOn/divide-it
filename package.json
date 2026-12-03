@@ -16,6 +16,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.test.json && node --enable-source-maps --test dist-test/test/*.test.js"
   },
   "engines": {
