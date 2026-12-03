@@ -1,12 +1,12 @@
 import "reflect-metadata";
-import { IntegrityError } from "./errors.js";
+import { DivideItError } from "./errors.js";
 import { Scope, type InjectionToken, type ModuleMetadata, type Type } from "./types.js";
 
-export const MODULE_METADATA = Symbol("integrity:module");
-export const SCOPE_METADATA = Symbol("integrity:scope");
-export const GLOBAL_METADATA = Symbol("integrity:global");
-export const PARAM_TOKENS = Symbol("integrity:paramtokens");
-export const OPTIONAL_FLAGS = Symbol("integrity:optional");
+export const MODULE_METADATA = Symbol("divide-it:module");
+export const SCOPE_METADATA = Symbol("divide-it:scope");
+export const GLOBAL_METADATA = Symbol("divide-it:global");
+export const PARAM_TOKENS = Symbol("divide-it:paramtokens");
+export const OPTIONAL_FLAGS = Symbol("divide-it:optional");
 
 export interface InjectableOptions {
   scope?: Scope;
@@ -26,7 +26,7 @@ export interface InjectableOptions {
 export function Injectable(options: InjectableOptions = {}): ClassDecorator {
   return (target) => {
     if (options.scope !== undefined && options.scope !== Scope.SINGLETON && options.scope !== Scope.TRANSIENT) {
-      throw new IntegrityError(`Unknown scope "${String(options.scope)}" on ${target.name}.`);
+      throw new DivideItError(`Unknown scope "${String(options.scope)}" on ${target.name}.`);
     }
     if (options.scope !== undefined) {
       Reflect.defineMetadata(SCOPE_METADATA, options.scope, target);

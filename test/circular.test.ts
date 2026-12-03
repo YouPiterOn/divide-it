@@ -4,7 +4,7 @@ import {
   CircularDependencyError,
   Inject,
   Injectable,
-  IntegrityError,
+  DivideItError,
   Module,
   createContext,
   forwardRef,
@@ -109,7 +109,7 @@ describe("circular dependencies", () => {
     class B {
       constructor(@Inject(forwardRef(() => A)) readonly other: AView) {
         seen.push("b");
-        assert.throws(() => other.ping(), IntegrityError);
+        assert.throws(() => other.ping(), DivideItError);
       }
       ping(): string {
         return "b";

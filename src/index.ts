@@ -5,7 +5,7 @@ export { Global, Inject, Injectable, Module, Optional, type InjectableOptions } 
 export {
   AmbiguousDependencyError,
   CircularDependencyError,
-  IntegrityError,
+  DivideItError,
   InvalidModuleError,
   InvalidProviderError,
   MissingDecoratorMetadataError,

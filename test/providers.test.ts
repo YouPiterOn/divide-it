@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import {
   Inject,
   Injectable,
-  IntegrityError,
+  DivideItError,
   Module,
   Scope,
   UnknownDependencyError,
@@ -139,7 +139,7 @@ describe("providers", () => {
 
     const app = await createContext(AppModule);
     assert.equal(app.get(BOOT), "ready");
-    assert.throws(() => app.get(JOB), IntegrityError);
+    assert.throws(() => app.get(JOB), DivideItError);
     assert.equal(await app.resolve(JOB), "done");
     assert.notEqual(await app.resolve(JOB), undefined);
   });

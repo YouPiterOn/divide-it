@@ -1,7 +1,7 @@
 import {
   AmbiguousDependencyError,
   CircularDependencyError,
-  IntegrityError,
+  DivideItError,
   InvalidProviderError,
   UnknownDependencyError,
   UnresolvedTypeError,
@@ -92,7 +92,7 @@ export class Injector implements ModuleResolver {
     });
     if (isPromise(value)) {
       void value.then(undefined, () => {});
-      throw new IntegrityError(`${tokenName(token)} is asynchronous. Use resolve() instead of get().`);
+      throw new DivideItError(`${tokenName(token)} is asynchronous. Use resolve() instead of get().`);
     }
     return value as T;
   }
@@ -238,7 +238,7 @@ export class Injector implements ModuleResolver {
       if (isPromise(dependencies)) {
         if (flags.sync) {
           void dependencies.then(undefined, () => {});
-          throw new IntegrityError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`);
+          throw new DivideItError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`);
         }
         return dependencies.then(
           (deps) => this.invoke(provider, deps, flags.sync, succeed, fail),
@@ -254,7 +254,7 @@ export class Injector implements ModuleResolver {
   private createAlias(location: Location, flags: Flags): unknown {
     const provider = location.provider;
     if (provider.kind !== "existing") {
-      throw new IntegrityError(`Expected an alias provider for ${tokenName(provider.token)}.`);
+      throw new DivideItError(`Expected an alias provider for ${tokenName(provider.token)}.`);
     }
 
     this.constructing.add(provider);
@@ -277,7 +277,7 @@ export class Injector implements ModuleResolver {
         if (flags.sync) {
           void value.then(undefined, () => {});
           done();
-          throw new IntegrityError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`);
+          throw new DivideItError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`);
         }
         return value.then(
           (resolved) => {
@@ -315,7 +315,7 @@ export class Injector implements ModuleResolver {
     if (isPromise(produced)) {
       if (sync) {
         void produced.then(undefined, () => {});
-        fail(new IntegrityError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`));
+        fail(new DivideItError(`${tokenName(provider.token)} is asynchronous. Use resolve() instead of get().`));
       }
       return produced.then(
         (value) => succeed(value),
@@ -357,7 +357,7 @@ export class Injector implements ModuleResolver {
     try {
       loaded = spec.load();
     } catch (error) {
-      if (error instanceof IntegrityError) throw error;
+      if (error instanceof DivideItError) throw error;
       const message = error instanceof Error ? error.message : String(error);
       throw new UnresolvedTypeError(
         `Cannot resolve parameter [${spec.index}] of ${spec.ownerName}: ${message}.`,
@@ -473,7 +473,7 @@ function cycleProxy(slot: Slot, prototype: object, name: string): object {
 
 function ready(slot: Slot, name: string): object {
   if (!slot.ready || typeof slot.current !== "object" || slot.current === null) {
-    throw new IntegrityError(
+    throw new DivideItError(
       `${name} is still being constructed. ` +
         `A circular dependency can be stored in the constructor and used after both constructors finish.`,
     );

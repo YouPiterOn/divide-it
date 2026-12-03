@@ -1,9 +1,9 @@
-# integrity
+# divide-it
 
 Modules and dependency injection for TypeScript. A class decorator is enough to inject concrete classes. There is no compiler plugin.
 
 ```typescript
-import { Injectable, Module, createContext } from "integrity";
+import { Injectable, Module, createContext } from "divide-it";
 
 @Injectable()
 class Clock {
@@ -54,7 +54,7 @@ Standard ECMAScript decorators do not emit parameter types. This library uses Ty
 ## Tokens that are not classes
 
 ```typescript
-import { Inject, Injectable, createToken } from "integrity";
+import { Inject, Injectable, createToken } from "divide-it";
 
 interface Clock {
   now(): Date;
